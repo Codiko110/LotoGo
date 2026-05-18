@@ -49,8 +49,10 @@ function IconBtn({
         },
       ]}
     >
-      <Ionicons name={icon} size={20} color={iconColor} />
-      <Text style={[styles.iconLabel, { color: iconColor }]}>{label}</Text>
+      <Ionicons name={icon} size={18} color={iconColor} />
+      <Text style={[styles.iconLabel, { color: iconColor }]} numberOfLines={1}>
+        {label}
+      </Text>
     </Pressable>
   );
 }
@@ -101,12 +103,7 @@ export function ControlPanel({
           </>
         )}
 
-        <IconBtn
-          icon="refresh"
-          label={tx.reset}
-          onPress={onReset}
-          palette={palette}
-        />
+        <IconBtn icon="refresh" label={tx.reset} onPress={onReset} palette={palette} />
       </View>
 
       <View style={[styles.counterBubble, { backgroundColor: palette.primary }]}> 
@@ -119,7 +116,7 @@ export function ControlPanel({
 const styles = StyleSheet.create({
   card: {
     borderRadius: 16,
-    padding: 12,
+    padding: 10,
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.08,
     shadowRadius: 10,
@@ -129,29 +126,30 @@ const styles = StyleSheet.create({
   actionsRow: {
     flexDirection: 'row',
     alignItems: 'stretch',
-    gap: 10,
-    paddingBottom: 16,
+    gap: 8,
+    paddingBottom: 14,
   },
   iconBtn: {
     flex: 1,
-    minHeight: 58,
-    borderRadius: 12,
+    minHeight: 50,
+    borderRadius: 10,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 4,
+    gap: 3,
+    paddingHorizontal: 2,
   },
   iconLabel: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '700',
   },
   counterBubble: {
     position: 'absolute',
     right: 10,
-    bottom: 8,
-    minWidth: 54,
-    height: 26,
-    borderRadius: 13,
+    bottom: 7,
+    minWidth: 52,
+    height: 24,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 10,
@@ -159,6 +157,6 @@ const styles = StyleSheet.create({
   counterText: {
     color: '#FFF',
     fontWeight: '800',
-    fontSize: 12,
+    fontSize: 11,
   },
 });

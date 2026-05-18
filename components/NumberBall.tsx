@@ -19,13 +19,16 @@ export function NumberBall({ currentNumber, isFinished, palette, language }: Pro
       <Animated.View
         entering={ZoomIn.duration(350)}
         key={currentNumber ?? 'empty'}
-        style={[styles.circle, { backgroundColor: palette.primary, shadowColor: palette.primary }]}
+        style={[styles.shell, { backgroundColor: palette.primary, shadowColor: palette.primary }]}
       >
+        <View style={styles.rim} />
+        <View style={styles.highlight} />
+        <View style={styles.innerShadow} />
         <Text style={styles.numberText}>{currentNumber ?? '--'}</Text>
       </Animated.View>
 
       {isFinished && (
-        <Animated.Text entering={FadeInDown.duration(300)} style={[styles.finishedText, { color: palette.success }]}> 
+        <Animated.Text entering={FadeInDown.duration(300)} style={[styles.finishedText, { color: palette.success }]}>
           {tx.finished}
         </Animated.Text>
       )}
@@ -38,21 +41,51 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginVertical: 4,
   },
-  circle: {
-    width: 124,
-    height: 124,
-    borderRadius: 62,
+  shell: {
+    width: 132,
+    height: 132,
+    borderRadius: 66,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.35,
-    shadowRadius: 14,
-    elevation: 8,
+    overflow: 'hidden',
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.45,
+    shadowRadius: 16,
+    elevation: 12,
+  },
+  rim: {
+    ...StyleSheet.absoluteFillObject,
+    borderRadius: 66,
+    borderWidth: 2,
+    borderColor: 'rgba(255,255,255,0.26)',
+  },
+  highlight: {
+    position: 'absolute',
+    top: 14,
+    left: 18,
+    width: 48,
+    height: 18,
+    borderRadius: 14,
+    backgroundColor: 'rgba(255,255,255,0.35)',
+    transform: [{ rotate: '-18deg' }],
+  },
+  innerShadow: {
+    position: 'absolute',
+    bottom: -10,
+    right: -8,
+    width: 86,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: 'rgba(0,0,0,0.24)',
+    transform: [{ rotate: '18deg' }],
   },
   numberText: {
-    fontSize: 48,
-    color: '#FFF',
-    fontWeight: '800',
+    fontSize: 46,
+    color: '#FFFFFF',
+    fontWeight: '900',
+    textShadowColor: 'rgba(0,0,0,0.35)',
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 6,
   },
   finishedText: {
     marginTop: 10,

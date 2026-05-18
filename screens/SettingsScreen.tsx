@@ -8,15 +8,6 @@ import { useSettings } from '@/hooks/useSettings';
 import { AppSettings, ThemeName } from '@/types/settings';
 import { t } from '@/utils/i18n';
 
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <View style={styles.row}>
-      <Text style={styles.label}>{label}</Text>
-      <View style={styles.controls}>{children}</View>
-    </View>
-  );
-}
-
 function Section({ title, children, palette }: { title: string; children: React.ReactNode; palette: { card: string; text: string } }) {
   return (
     <View style={[styles.section, { backgroundColor: palette.card }]}> 
@@ -42,6 +33,23 @@ function Chip({
   );
 }
 
+function ToggleRow({
+  label,
+  value,
+  onValueChange,
+}: {
+  label: string;
+  value: boolean;
+  onValueChange: (v: boolean) => void;
+}) {
+  return (
+    <View style={styles.toggleRow}>
+      <Text style={styles.toggleLabel}>{label}</Text>
+      <Switch value={value} onValueChange={onValueChange} />
+    </View>
+  );
+}
+
 export default function SettingsScreen() {
   const router = useRouter();
   const { settings, applySettings, palette, isReady } = useSettings();
@@ -56,7 +64,6 @@ export default function SettingsScreen() {
   }
 
   const tx = t(draft.language);
-
   const setTheme = (theme: ThemeName) => setDraft((prev) => ({ ...prev, theme }));
   const patchDraft = (patch: Partial<AppSettings>) => setDraft((prev) => ({ ...prev, ...patch }));
 
@@ -71,14 +78,15 @@ export default function SettingsScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: palette.background }]}> 
-      <ScrollView contentContainerStyle={styles.container}>
+      <View style={styles.topArea}>
         <Pressable onPress={() => router.back()} style={styles.backBtn}>
           <Ionicons name="arrow-back" size={20} color={palette.primary} />
           <Text style={[styles.backText, { color: palette.primary }]}>{tx.back}</Text>
         </Pressable>
-
         <Text style={[styles.title, { color: palette.text }]}>{tx.settings}</Text>
+      </View>
 
+      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
         <Section title={tx.language} palette={palette}>
           <View style={styles.inline}>
             <Chip active={draft.language === 'fr'} label={tx.french} onPress={() => patchDraft({ language: 'fr' })} />
@@ -86,14 +94,17 @@ export default function SettingsScreen() {
           </View>
         </Section>
 
-        <Section title={tx.defaultMode} palette={palette}>
-          <Row label={tx.defaultMode}>
+        <Section title="Jeu" palette={palette}>
+          <View style={styles.rowBlock}>
+            <Text style={styles.rowLabel}>{tx.defaultMode}</Text>
             <View style={styles.inline}>
               <Chip active={draft.defaultMode === 'manual'} label={tx.manual} onPress={() => patchDraft({ defaultMode: 'manual' })} />
               <Chip active={draft.defaultMode === 'auto'} label={tx.auto} onPress={() => patchDraft({ defaultMode: 'auto' })} />
             </View>
-          </Row>
-          <Row label={tx.autoInterval}>
+          </View>
+
+          <View style={styles.rowBlock}>
+            <Text style={styles.rowLabel}>{tx.autoInterval}</Text>
             <View style={styles.inline}>
               {[3, 5, 10].map((value) => (
                 <Chip
@@ -104,26 +115,19 @@ export default function SettingsScreen() {
                 />
               ))}
             </View>
-          </Row>
+          </View>
         </Section>
 
         <Section title="Audio & UX" palette={palette}>
-          <Row label={tx.voice}>
-            <Switch value={draft.voiceEnabled} onValueChange={(voiceEnabled) => patchDraft({ voiceEnabled })} />
-          </Row>
-          <Row label={tx.vibration}>
-            <Switch value={draft.vibrationEnabled} onValueChange={(vibrationEnabled) => patchDraft({ vibrationEnabled })} />
-          </Row>
-          <Row label={tx.soundFx}>
-            <Switch value={draft.soundEnabled} onValueChange={(soundEnabled) => patchDraft({ soundEnabled })} />
-          </Row>
+          <ToggleRow label={tx.voice} value={draft.voiceEnabled} onValueChange={(voiceEnabled) => patchDraft({ voiceEnabled })} />
+          <ToggleRow label={tx.vibration} value={draft.vibrationEnabled} onValueChange={(vibrationEnabled) => patchDraft({ vibrationEnabled })} />
+          <ToggleRow label={tx.soundFx} value={draft.soundEnabled} onValueChange={(soundEnabled) => patchDraft({ soundEnabled })} />
         </Section>
 
         <Section title="Theme" palette={palette}>
-          <Row label={tx.darkMode}>
-            <Switch value={draft.darkMode} onValueChange={(darkMode) => patchDraft({ darkMode })} />
-          </Row>
-          <Row label={tx.theme}>
+          <ToggleRow label={tx.darkMode} value={draft.darkMode} onValueChange={(darkMode) => patchDraft({ darkMode })} />
+          <View style={styles.rowBlock}>
+            <Text style={styles.rowLabel}>{tx.theme}</Text>
             <View style={styles.inline}>
               <Chip active={draft.theme === 'emerald'} label="Emerald" onPress={() => setTheme('emerald')} />
               <Chip active={draft.theme === 'royal'} label="Royal" onPress={() => setTheme('royal')} />
@@ -131,11 +135,11 @@ export default function SettingsScreen() {
               <Chip active={draft.theme === 'sky'} label="Sky" onPress={() => setTheme('sky')} />
               <Chip active={draft.theme === 'sand'} label="Sand" onPress={() => setTheme('sand')} />
             </View>
-          </Row>
+          </View>
         </Section>
 
         <Section title={tx.appInfo} palette={palette}>
-          <View style={[styles.aboutCard, { backgroundColor: '#1D1212' }]}>
+          <View style={[styles.aboutCard, { backgroundColor: '#1D1212' }]}> 
             <View style={styles.aboutIconBox}>
               <Ionicons name="person-circle-outline" size={20} color="#FDE68A" />
             </View>
@@ -157,11 +161,13 @@ export default function SettingsScreen() {
             <Ionicons name="open-outline" size={16} color="#E5E7EB" />
           </Pressable>
         </Section>
+      </ScrollView>
 
+      <View style={[styles.saveBar, { backgroundColor: palette.background }]}> 
         <Pressable onPress={() => onSave().catch(() => undefined)} style={[styles.saveBtn, { backgroundColor: palette.primary }]}> 
           <Text style={styles.saveText}>{tx.save}</Text>
         </Pressable>
-      </ScrollView>
+      </View>
     </SafeAreaView>
   );
 }
@@ -170,10 +176,16 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
   },
+  topArea: {
+    paddingHorizontal: 16,
+    paddingTop: 6,
+    paddingBottom: 8,
+    gap: 6,
+  },
   container: {
-    padding: 16,
+    paddingHorizontal: 16,
     gap: 14,
-    paddingBottom: 28,
+    paddingBottom: 14,
   },
   backBtn: {
     alignSelf: 'flex-start',
@@ -189,7 +201,6 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: '800',
-    marginBottom: 2,
   },
   section: {
     borderRadius: 16,
@@ -204,17 +215,26 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '800',
   },
-  row: {
+  rowBlock: {
     gap: 8,
   },
-  label: {
+  rowLabel: {
     fontSize: 13,
     fontWeight: '700',
     color: '#6B7280',
   },
-  controls: {
-    minHeight: 40,
-    justifyContent: 'center',
+  toggleRow: {
+    minHeight: 42,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  toggleLabel: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#374151',
+    flex: 1,
+    marginRight: 12,
   },
   inline: {
     flexDirection: 'row',
@@ -273,6 +293,13 @@ const styles = StyleSheet.create({
   aboutLink: {
     color: '#E5E7EB',
     fontSize: 11,
+  },
+  saveBar: {
+    paddingHorizontal: 16,
+    paddingTop: 10,
+    paddingBottom: 14,
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(107,114,128,0.2)',
   },
   saveBtn: {
     minHeight: 46,
