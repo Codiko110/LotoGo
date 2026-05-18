@@ -34,7 +34,7 @@ function IconBtn({
   primary?: boolean;
 }) {
   const bg = primary ? palette.success : '#FFFFFF';
-  const iconColor = primary ? '#FFFFFF' : palette.text;
+  const iconColor = primary ? '#FFFFFF' : '#111827';
 
   return (
     <Pressable
@@ -45,7 +45,7 @@ function IconBtn({
         {
           backgroundColor: bg,
           opacity: disabled ? 0.5 : pressed ? 0.75 : 1,
-          borderColor: primary ? palette.success : '#E5E7EB',
+          borderColor: primary ? palette.success : '#D1D5DB',
         },
       ]}
     >
@@ -71,11 +71,6 @@ export function ControlPanel({
 
   return (
     <View style={[styles.card, { backgroundColor: palette.card }]}> 
-      <View style={styles.topRow}>
-        <Text style={[styles.counterLabel, { color: palette.mutedText }]}>{tx.draws}</Text>
-        <Text style={[styles.counterValue, { color: palette.text }]}>{drawnCount}/90</Text>
-      </View>
-
       <View style={styles.actionsRow}>
         {mode === 'manual' ? (
           <IconBtn
@@ -113,6 +108,10 @@ export function ControlPanel({
           palette={palette}
         />
       </View>
+
+      <View style={[styles.counterBubble, { backgroundColor: palette.primary }]}> 
+        <Text style={styles.counterText}>{drawnCount}/90</Text>
+      </View>
     </View>
   );
 }
@@ -121,33 +120,21 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: 16,
     padding: 12,
-    gap: 10,
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.08,
     shadowRadius: 10,
     elevation: 3,
-  },
-  topRow: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    justifyContent: 'space-between',
-  },
-  counterLabel: {
-    fontSize: 13,
-    fontWeight: '600',
-  },
-  counterValue: {
-    fontSize: 20,
-    fontWeight: '800',
+    position: 'relative',
   },
   actionsRow: {
     flexDirection: 'row',
     alignItems: 'stretch',
     gap: 10,
+    paddingBottom: 16,
   },
   iconBtn: {
     flex: 1,
-    minHeight: 56,
+    minHeight: 58,
     borderRadius: 12,
     borderWidth: 1,
     alignItems: 'center',
@@ -157,5 +144,21 @@ const styles = StyleSheet.create({
   iconLabel: {
     fontSize: 11,
     fontWeight: '700',
+  },
+  counterBubble: {
+    position: 'absolute',
+    right: 10,
+    bottom: 8,
+    minWidth: 54,
+    height: 26,
+    borderRadius: 13,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+  },
+  counterText: {
+    color: '#FFF',
+    fontWeight: '800',
+    fontSize: 12,
   },
 });

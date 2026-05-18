@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
 
 import { AppLanguage, t } from '@/utils/i18n';
 import { AppPalette } from '@/utils/theme';
@@ -27,12 +27,6 @@ export function NumberBall({ currentNumber, isFinished, palette, language }: Pro
       {isFinished && (
         <Animated.Text entering={FadeInDown.duration(300)} style={[styles.finishedText, { color: palette.success }]}> 
           {tx.finished}
-        </Animated.Text>
-      )}
-
-      {!currentNumber && !isFinished && (
-        <Animated.Text entering={FadeIn.duration(300)} style={[styles.hintText, { color: palette.mutedText }]}>
-          {tx.nextHint}
         </Animated.Text>
       )}
     </View>
@@ -64,10 +58,5 @@ const styles = StyleSheet.create({
     marginTop: 10,
     fontSize: 18,
     fontWeight: '700',
-  },
-  hintText: {
-    marginTop: 8,
-    fontSize: 14,
-    fontWeight: '500',
   },
 });

@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useSettings } from '@/hooks/useSettings';
@@ -17,6 +17,15 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   );
 }
 
+function Section({ title, children, palette }: { title: string; children: React.ReactNode; palette: { card: string; text: string } }) {
+  return (
+    <View style={[styles.section, { backgroundColor: palette.card }]}> 
+      <Text style={[styles.sectionTitle, { color: palette.text }]}>{title}</Text>
+      {children}
+    </View>
+  );
+}
+
 function Chip({
   active,
   label,
@@ -27,7 +36,7 @@ function Chip({
   onPress: () => void;
 }) {
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [styles.chip, active && styles.chipActive, pressed && { opacity: 0.8 }]}>
+    <Pressable onPress={onPress} style={({ pressed }) => [styles.chip, active && styles.chipActive, pressed && { opacity: 0.8 }]}> 
       <Text style={[styles.chipText, active && styles.chipTextActive]}>{label}</Text>
     </Pressable>
   );
@@ -56,6 +65,10 @@ export default function SettingsScreen() {
     router.back();
   };
 
+  const openPortfolio = async () => {
+    await Linking.openURL('https://vatosoa7028.vercel.app/');
+  };
+
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: palette.background }]}> 
       <ScrollView contentContainerStyle={styles.container}>
@@ -66,21 +79,20 @@ export default function SettingsScreen() {
 
         <Text style={[styles.title, { color: palette.text }]}>{tx.settings}</Text>
 
-        <View style={[styles.card, { backgroundColor: palette.card }]}> 
-          <Row label={tx.language}>
-            <View style={styles.inline}>
-              <Chip active={draft.language === 'fr'} label={tx.french} onPress={() => patchDraft({ language: 'fr' })} />
-              <Chip active={draft.language === 'en'} label={tx.english} onPress={() => patchDraft({ language: 'en' })} />
-            </View>
-          </Row>
+        <Section title={tx.language} palette={palette}>
+          <View style={styles.inline}>
+            <Chip active={draft.language === 'fr'} label={tx.french} onPress={() => patchDraft({ language: 'fr' })} />
+            <Chip active={draft.language === 'en'} label={tx.english} onPress={() => patchDraft({ language: 'en' })} />
+          </View>
+        </Section>
 
+        <Section title={tx.defaultMode} palette={palette}>
           <Row label={tx.defaultMode}>
             <View style={styles.inline}>
               <Chip active={draft.defaultMode === 'manual'} label={tx.manual} onPress={() => patchDraft({ defaultMode: 'manual' })} />
               <Chip active={draft.defaultMode === 'auto'} label={tx.auto} onPress={() => patchDraft({ defaultMode: 'auto' })} />
             </View>
           </Row>
-
           <Row label={tx.autoInterval}>
             <View style={styles.inline}>
               {[3, 5, 10].map((value) => (
@@ -93,23 +105,24 @@ export default function SettingsScreen() {
               ))}
             </View>
           </Row>
+        </Section>
 
+        <Section title="Audio & UX" palette={palette}>
           <Row label={tx.voice}>
             <Switch value={draft.voiceEnabled} onValueChange={(voiceEnabled) => patchDraft({ voiceEnabled })} />
           </Row>
-
           <Row label={tx.vibration}>
             <Switch value={draft.vibrationEnabled} onValueChange={(vibrationEnabled) => patchDraft({ vibrationEnabled })} />
           </Row>
-
           <Row label={tx.soundFx}>
             <Switch value={draft.soundEnabled} onValueChange={(soundEnabled) => patchDraft({ soundEnabled })} />
           </Row>
+        </Section>
 
+        <Section title="Theme" palette={palette}>
           <Row label={tx.darkMode}>
             <Switch value={draft.darkMode} onValueChange={(darkMode) => patchDraft({ darkMode })} />
           </Row>
-
           <Row label={tx.theme}>
             <View style={styles.inline}>
               <Chip active={draft.theme === 'emerald'} label="Emerald" onPress={() => setTheme('emerald')} />
@@ -119,7 +132,31 @@ export default function SettingsScreen() {
               <Chip active={draft.theme === 'sand'} label="Sand" onPress={() => setTheme('sand')} />
             </View>
           </Row>
-        </View>
+        </Section>
+
+        <Section title={tx.appInfo} palette={palette}>
+          <View style={[styles.aboutCard, { backgroundColor: '#1D1212' }]}>
+            <View style={styles.aboutIconBox}>
+              <Ionicons name="person-circle-outline" size={20} color="#FDE68A" />
+            </View>
+            <View style={styles.aboutTextWrap}>
+              <Text style={styles.aboutSmall}>{tx.developedBy}</Text>
+              <Text style={styles.aboutName}>RAZANADRAKOTO Vatosoa Sedera</Text>
+              <Text style={styles.aboutRole}>Developpeur Mobile & Web</Text>
+            </View>
+          </View>
+
+          <Pressable onPress={() => openPortfolio().catch(() => undefined)} style={[styles.aboutCard, { backgroundColor: '#1D1212' }]}>
+            <View style={styles.aboutIconBox}>
+              <Ionicons name="globe-outline" size={20} color="#FDE68A" />
+            </View>
+            <View style={styles.aboutTextWrap}>
+              <Text style={styles.aboutSmall}>{tx.portfolio}</Text>
+              <Text style={styles.aboutLink}>https://vatosoa7028.vercel.app/</Text>
+            </View>
+            <Ionicons name="open-outline" size={16} color="#E5E7EB" />
+          </Pressable>
+        </Section>
 
         <Pressable onPress={() => onSave().catch(() => undefined)} style={[styles.saveBtn, { backgroundColor: palette.primary }]}> 
           <Text style={styles.saveText}>{tx.save}</Text>
@@ -136,7 +173,7 @@ const styles = StyleSheet.create({
   container: {
     padding: 16,
     gap: 14,
-    paddingBottom: 24,
+    paddingBottom: 28,
   },
   backBtn: {
     alignSelf: 'flex-start',
@@ -152,17 +189,26 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: '800',
+    marginBottom: 2,
   },
-  card: {
-    borderRadius: 14,
+  section: {
+    borderRadius: 16,
     padding: 14,
-    gap: 14,
+    gap: 12,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: '800',
   },
   row: {
     gap: 8,
   },
   label: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '700',
     color: '#6B7280',
   },
@@ -190,6 +236,43 @@ const styles = StyleSheet.create({
   },
   chipTextActive: {
     color: '#FFF',
+  },
+  aboutCard: {
+    borderRadius: 12,
+    padding: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  aboutIconBox: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: '#2A1B1B',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  aboutTextWrap: {
+    flex: 1,
+  },
+  aboutSmall: {
+    color: '#FCD34D',
+    fontSize: 11,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+  },
+  aboutName: {
+    color: '#FFFFFF',
+    fontWeight: '800',
+    fontSize: 13,
+  },
+  aboutRole: {
+    color: '#D1D5DB',
+    fontSize: 11,
+  },
+  aboutLink: {
+    color: '#E5E7EB',
+    fontSize: 11,
   },
   saveBtn: {
     minHeight: 46,
