@@ -7,11 +7,9 @@ type Props = {
   mode: GameMode;
   autoRunning: boolean;
   isFinished: boolean;
-  onModeChange: (mode: GameMode) => void;
   onNext: () => void;
   onStart: () => void;
   onPause: () => void;
-  onStop: () => void;
   palette: AppPalette;
 };
 
@@ -31,27 +29,19 @@ export function ControlPanel({
   mode,
   autoRunning,
   isFinished,
-  onModeChange,
   onNext,
   onStart,
   onPause,
-  onStop,
   palette,
 }: Props) {
   return (
-    <View style={[styles.card, { backgroundColor: palette.card }]}> 
-      <View style={styles.switchRow}>
-        <Btn label="MANUEL" onPress={() => onModeChange('manual')} color={mode === 'manual' ? palette.primary : palette.gridIdle} />
-        <Btn label="AUTO" onPress={() => onModeChange('auto')} color={mode === 'auto' ? palette.primary : palette.gridIdle} />
-      </View>
-
+    <View style={[styles.card, { backgroundColor: palette.card }]}>
       {mode === 'manual' ? (
         <Btn label="NEXT" onPress={onNext} color={palette.accent} disabled={isFinished} />
       ) : (
         <View style={styles.switchRow}>
           <Btn label="START" onPress={onStart} color={palette.success} disabled={isFinished || autoRunning} />
           <Btn label="PAUSE" onPress={onPause} color={palette.lastNumber} disabled={!autoRunning} />
-          <Btn label="STOP" onPress={onStop} color={palette.danger} />
         </View>
       )}
     </View>

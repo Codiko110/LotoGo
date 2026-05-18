@@ -21,7 +21,7 @@ export function NumberBall({ currentNumber, isFinished, palette }: Props) {
       </Animated.View>
 
       {isFinished && (
-        <Animated.Text entering={FadeInDown.duration(300)} style={[styles.finishedText, { color: palette.success }]}>
+        <Animated.Text entering={FadeInDown.duration(300)} style={[styles.finishedText, { color: palette.success }]}> 
           Partie terminee
         </Animated.Text>
       )}
@@ -38,12 +38,12 @@ export function NumberBall({ currentNumber, isFinished, palette }: Props) {
 const styles = StyleSheet.create({
   wrapper: {
     alignItems: 'center',
-    marginVertical: 16,
+    marginVertical: 4,
   },
   circle: {
-    width: 200,
-    height: 200,
-    borderRadius: 100,
+    width: 124,
+    height: 124,
+    borderRadius: 62,
     alignItems: 'center',
     justifyContent: 'center',
     shadowOffset: { width: 0, height: 8 },
@@ -52,17 +52,17 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   numberText: {
-    fontSize: 82,
+    fontSize: 48,
     color: '#FFF',
     fontWeight: '800',
   },
   finishedText: {
-    marginTop: 14,
+    marginTop: 10,
     fontSize: 18,
     fontWeight: '700',
   },
   hintText: {
-    marginTop: 14,
+    marginTop: 8,
     fontSize: 14,
     fontWeight: '500',
   },

@@ -1,6 +1,6 @@
 export type GameMode = 'manual' | 'auto';
 
-export type ThemeName = 'emerald' | 'royal' | 'sunset';
+export type ThemeName = 'emerald' | 'royal' | 'sunset' | 'sky' | 'sand';
 
 export interface AppSettings {
   defaultMode: GameMode;
@@ -9,7 +9,6 @@ export interface AppSettings {
   vibrationEnabled: boolean;
   soundEnabled: boolean;
   theme: ThemeName;
-  darkMode: boolean;
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -19,5 +18,4 @@ export const DEFAULT_SETTINGS: AppSettings = {
   vibrationEnabled: true,
   soundEnabled: false,
   theme: 'emerald',
-  darkMode: false,
 };

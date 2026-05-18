@@ -12,7 +12,7 @@ export function NumberGrid({ drawnNumbers, currentNumber, palette }: Props) {
   const drawnSet = new Set(drawnNumbers);
 
   return (
-    <View>
+    <View style={[styles.wrapper, { backgroundColor: palette.card }]}>
       <Text style={[styles.title, { color: palette.text }]}>Grille 1 a 90</Text>
       <View style={styles.grid}>
         {Array.from({ length: 90 }, (_, idx) => idx + 1).map((value) => {
@@ -43,6 +43,14 @@ export function NumberGrid({ drawnNumbers, currentNumber, palette }: Props) {
 }
 
 const styles = StyleSheet.create({
+  wrapper: {
+    borderRadius: 16,
+    padding: 12,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.08,
+    shadowRadius: 10,
+    elevation: 3,
+  },
   title: {
     fontSize: 16,
     fontWeight: '700',
@@ -55,7 +63,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   cell: {
-    width: '10.2%',
+    width: '10.4%',
     aspectRatio: 1,
     borderRadius: 8,
     alignItems: 'center',

@@ -1,10 +1,20 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ReactNode, createContext, createElement, useContext, useEffect, useMemo, useState } from 'react';
 
 import { loadSettings, saveSettings } from '@/storage/settingsStorage';
 import { AppSettings, DEFAULT_SETTINGS } from '@/types/settings';
 import { getPalette } from '@/utils/theme';
 
-export function useSettings() {
+type SettingsContextValue = {
+  settings: AppSettings;
+  isReady: boolean;
+  applySettings: (nextSettings: AppSettings) => Promise<void>;
+  palette: ReturnType<typeof getPalette>;
+};
+
+const SettingsContext = createContext<SettingsContextValue | null>(null);
+const SettingsContextProvider = SettingsContext.Provider;
+
+export function SettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
   const [isReady, setIsReady] = useState(false);
 
@@ -15,18 +25,26 @@ export function useSettings() {
     });
   }, []);
 
-  const updateSettings = useCallback((patch: Partial<AppSettings>) => {
-    setSettings((previous) => {
-      const next = { ...previous, ...patch };
-      saveSettings(next).catch(() => undefined);
-      return next;
-    });
-  }, []);
+  const applySettings = async (nextSettings: AppSettings) => {
+    setSettings(nextSettings);
+    await saveSettings(nextSettings);
+  };
 
-  const palette = useMemo(
-    () => getPalette(settings.theme, settings.darkMode),
-    [settings.theme, settings.darkMode]
+  const palette = useMemo(() => getPalette(settings.theme), [settings.theme]);
+
+  return createElement(
+    SettingsContextProvider,
+    { value: { settings, isReady, applySettings, palette } },
+    children
   );
+}
 
-  return { settings, updateSettings, palette, isReady };
+export function useSettings() {
+  const context = useContext(SettingsContext);
+
+  if (!context) {
+    throw new Error('useSettings must be used inside SettingsProvider');
+  }
+
+  return context;
 }

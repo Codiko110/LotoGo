@@ -1,0 +1,3 @@
+amelioration
+- fait en sorte que que le bouton nouvelle partie soit allignier avec le bouton next si manuelle et si auto allignier avec start et pause : change le botton par recommencer
+- 

@@ -1,4 +1,6 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -32,18 +34,30 @@ function Chip({
 
 export default function SettingsScreen() {
   const router = useRouter();
-  const { settings, updateSettings, palette, isReady } = useSettings();
+  const { settings, applySettings, palette, isReady } = useSettings();
+  const [draft, setDraft] = useState<AppSettings>(settings);
+
+  useEffect(() => {
+    setDraft(settings);
+  }, [settings]);
 
   if (!isReady) {
     return null;
   }
 
-  const setTheme = (theme: ThemeName) => updateSettings({ theme });
+  const setTheme = (theme: ThemeName) => setDraft((prev) => ({ ...prev, theme }));
+  const patchDraft = (patch: Partial<AppSettings>) => setDraft((prev) => ({ ...prev, ...patch }));
+
+  const onSave = async () => {
+    await applySettings(draft);
+    router.back();
+  };
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: palette.background }]}>
       <ScrollView contentContainerStyle={styles.container}>
         <Pressable onPress={() => router.back()} style={styles.backBtn}>
+          <Ionicons name="arrow-back" size={20} color={palette.primary} />
           <Text style={[styles.backText, { color: palette.primary }]}>Retour</Text>
         </Pressable>
 
@@ -52,8 +66,8 @@ export default function SettingsScreen() {
         <View style={[styles.card, { backgroundColor: palette.card }]}> 
           <Row label="Mode par defaut">
             <View style={styles.inline}>
-              <Chip active={settings.defaultMode === 'manual'} label="Manuel" onPress={() => updateSettings({ defaultMode: 'manual' })} />
-              <Chip active={settings.defaultMode === 'auto'} label="Auto" onPress={() => updateSettings({ defaultMode: 'auto' })} />
+              <Chip active={draft.defaultMode === 'manual'} label="Manuel" onPress={() => patchDraft({ defaultMode: 'manual' })} />
+              <Chip active={draft.defaultMode === 'auto'} label="Auto" onPress={() => patchDraft({ defaultMode: 'auto' })} />
             </View>
           </Row>
 
@@ -62,38 +76,40 @@ export default function SettingsScreen() {
               {[3, 5, 10].map((value) => (
                 <Chip
                   key={value}
-                  active={settings.autoInterval === value}
+                  active={draft.autoInterval === value}
                   label={`${value}s`}
-                  onPress={() => updateSettings({ autoInterval: value as AppSettings['autoInterval'] })}
+                  onPress={() => patchDraft({ autoInterval: value as AppSettings['autoInterval'] })}
                 />
               ))}
             </View>
           </Row>
 
           <Row label="Voix">
-            <Switch value={settings.voiceEnabled} onValueChange={(voiceEnabled) => updateSettings({ voiceEnabled })} />
+            <Switch value={draft.voiceEnabled} onValueChange={(voiceEnabled) => patchDraft({ voiceEnabled })} />
           </Row>
 
           <Row label="Vibration">
-            <Switch value={settings.vibrationEnabled} onValueChange={(vibrationEnabled) => updateSettings({ vibrationEnabled })} />
+            <Switch value={draft.vibrationEnabled} onValueChange={(vibrationEnabled) => patchDraft({ vibrationEnabled })} />
           </Row>
 
           <Row label="Effet sonore (bonus)">
-            <Switch value={settings.soundEnabled} onValueChange={(soundEnabled) => updateSettings({ soundEnabled })} />
+            <Switch value={draft.soundEnabled} onValueChange={(soundEnabled) => patchDraft({ soundEnabled })} />
           </Row>
 
-          <Row label="Mode sombre">
-            <Switch value={settings.darkMode} onValueChange={(darkMode) => updateSettings({ darkMode })} />
-          </Row>
-
-          <Row label="Theme">
+          <Row label="Theme clair">
             <View style={styles.inline}>
-              <Chip active={settings.theme === 'emerald'} label="Emerald" onPress={() => setTheme('emerald')} />
-              <Chip active={settings.theme === 'royal'} label="Royal" onPress={() => setTheme('royal')} />
-              <Chip active={settings.theme === 'sunset'} label="Sunset" onPress={() => setTheme('sunset')} />
+              <Chip active={draft.theme === 'emerald'} label="Emerald" onPress={() => setTheme('emerald')} />
+              <Chip active={draft.theme === 'royal'} label="Royal" onPress={() => setTheme('royal')} />
+              <Chip active={draft.theme === 'sunset'} label="Sunset" onPress={() => setTheme('sunset')} />
+              <Chip active={draft.theme === 'sky'} label="Sky" onPress={() => setTheme('sky')} />
+              <Chip active={draft.theme === 'sand'} label="Sand" onPress={() => setTheme('sand')} />
             </View>
           </Row>
         </View>
+
+        <Pressable onPress={() => onSave().catch(() => undefined)} style={[styles.saveBtn, { backgroundColor: palette.primary }]}>
+          <Text style={styles.saveText}>Save</Text>
+        </Pressable>
       </ScrollView>
     </SafeAreaView>
   );
@@ -106,10 +122,14 @@ const styles = StyleSheet.create({
   container: {
     padding: 16,
     gap: 14,
+    paddingBottom: 24,
   },
   backBtn: {
     alignSelf: 'flex-start',
     paddingVertical: 6,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
   },
   backText: {
     fontSize: 16,
@@ -156,5 +176,16 @@ const styles = StyleSheet.create({
   },
   chipTextActive: {
     color: '#FFF',
+  },
+  saveBtn: {
+    minHeight: 46,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  saveText: {
+    color: '#FFF',
+    fontWeight: '700',
+    fontSize: 16,
   },
 });
