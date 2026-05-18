@@ -30,7 +30,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     await saveSettings(nextSettings);
   };
 
-  const palette = useMemo(() => getPalette(settings.theme), [settings.theme]);
+  const palette = useMemo(
+    () => getPalette(settings.theme, settings.darkMode),
+    [settings.theme, settings.darkMode]
+  );
 
   return createElement(
     SettingsContextProvider,

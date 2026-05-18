@@ -37,13 +37,16 @@ export function useLotoGame(settings: AppSettings) {
   const announceNumber = useCallback(
     async (value: number) => {
       if (settings.voiceEnabled) {
-        await Speech.speak(String(value), { language: 'fr-FR', rate: 0.95 });
+        await Speech.speak(String(value), {
+          language: settings.language === 'fr' ? 'fr-FR' : 'en-US',
+          rate: 0.95,
+        });
       }
       if (settings.vibrationEnabled) {
         await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       }
     },
-    [settings.vibrationEnabled, settings.voiceEnabled]
+    [settings.language, settings.vibrationEnabled, settings.voiceEnabled]
   );
 
   const drawNextNumber = useCallback(async () => {

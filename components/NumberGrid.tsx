@@ -1,19 +1,22 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { AppLanguage, t } from '@/utils/i18n';
 import { AppPalette } from '@/utils/theme';
 
 type Props = {
   drawnNumbers: number[];
   currentNumber: number | null;
   palette: AppPalette;
+  language: AppLanguage;
 };
 
-export function NumberGrid({ drawnNumbers, currentNumber, palette }: Props) {
+export function NumberGrid({ drawnNumbers, currentNumber, palette, language }: Props) {
   const drawnSet = new Set(drawnNumbers);
+  const tx = t(language);
 
   return (
-    <View style={[styles.wrapper, { backgroundColor: palette.card }]}>
-      <Text style={[styles.title, { color: palette.text }]}>Grille 1 a 90</Text>
+    <View style={[styles.wrapper, { backgroundColor: palette.card }]}> 
+      <Text style={[styles.title, { color: palette.text }]}>{tx.gridTitle}</Text>
       <View style={styles.grid}>
         {Array.from({ length: 90 }, (_, idx) => idx + 1).map((value) => {
           const isDrawn = drawnSet.has(value);

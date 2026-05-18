@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useSettings } from '@/hooks/useSettings';
 import { AppSettings, ThemeName } from '@/types/settings';
+import { t } from '@/utils/i18n';
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -45,6 +46,8 @@ export default function SettingsScreen() {
     return null;
   }
 
+  const tx = t(draft.language);
+
   const setTheme = (theme: ThemeName) => setDraft((prev) => ({ ...prev, theme }));
   const patchDraft = (patch: Partial<AppSettings>) => setDraft((prev) => ({ ...prev, ...patch }));
 
@@ -54,24 +57,31 @@ export default function SettingsScreen() {
   };
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: palette.background }]}>
+    <SafeAreaView style={[styles.safe, { backgroundColor: palette.background }]}> 
       <ScrollView contentContainerStyle={styles.container}>
         <Pressable onPress={() => router.back()} style={styles.backBtn}>
           <Ionicons name="arrow-back" size={20} color={palette.primary} />
-          <Text style={[styles.backText, { color: palette.primary }]}>Retour</Text>
+          <Text style={[styles.backText, { color: palette.primary }]}>{tx.back}</Text>
         </Pressable>
 
-        <Text style={[styles.title, { color: palette.text }]}>Parametres</Text>
+        <Text style={[styles.title, { color: palette.text }]}>{tx.settings}</Text>
 
         <View style={[styles.card, { backgroundColor: palette.card }]}> 
-          <Row label="Mode par defaut">
+          <Row label={tx.language}>
             <View style={styles.inline}>
-              <Chip active={draft.defaultMode === 'manual'} label="Manuel" onPress={() => patchDraft({ defaultMode: 'manual' })} />
-              <Chip active={draft.defaultMode === 'auto'} label="Auto" onPress={() => patchDraft({ defaultMode: 'auto' })} />
+              <Chip active={draft.language === 'fr'} label={tx.french} onPress={() => patchDraft({ language: 'fr' })} />
+              <Chip active={draft.language === 'en'} label={tx.english} onPress={() => patchDraft({ language: 'en' })} />
             </View>
           </Row>
 
-          <Row label="Intervalle auto">
+          <Row label={tx.defaultMode}>
+            <View style={styles.inline}>
+              <Chip active={draft.defaultMode === 'manual'} label={tx.manual} onPress={() => patchDraft({ defaultMode: 'manual' })} />
+              <Chip active={draft.defaultMode === 'auto'} label={tx.auto} onPress={() => patchDraft({ defaultMode: 'auto' })} />
+            </View>
+          </Row>
+
+          <Row label={tx.autoInterval}>
             <View style={styles.inline}>
               {[3, 5, 10].map((value) => (
                 <Chip
@@ -84,19 +94,23 @@ export default function SettingsScreen() {
             </View>
           </Row>
 
-          <Row label="Voix">
+          <Row label={tx.voice}>
             <Switch value={draft.voiceEnabled} onValueChange={(voiceEnabled) => patchDraft({ voiceEnabled })} />
           </Row>
 
-          <Row label="Vibration">
+          <Row label={tx.vibration}>
             <Switch value={draft.vibrationEnabled} onValueChange={(vibrationEnabled) => patchDraft({ vibrationEnabled })} />
           </Row>
 
-          <Row label="Effet sonore (bonus)">
+          <Row label={tx.soundFx}>
             <Switch value={draft.soundEnabled} onValueChange={(soundEnabled) => patchDraft({ soundEnabled })} />
           </Row>
 
-          <Row label="Theme clair">
+          <Row label={tx.darkMode}>
+            <Switch value={draft.darkMode} onValueChange={(darkMode) => patchDraft({ darkMode })} />
+          </Row>
+
+          <Row label={tx.theme}>
             <View style={styles.inline}>
               <Chip active={draft.theme === 'emerald'} label="Emerald" onPress={() => setTheme('emerald')} />
               <Chip active={draft.theme === 'royal'} label="Royal" onPress={() => setTheme('royal')} />
@@ -107,8 +121,8 @@ export default function SettingsScreen() {
           </Row>
         </View>
 
-        <Pressable onPress={() => onSave().catch(() => undefined)} style={[styles.saveBtn, { backgroundColor: palette.primary }]}>
-          <Text style={styles.saveText}>Save</Text>
+        <Pressable onPress={() => onSave().catch(() => undefined)} style={[styles.saveBtn, { backgroundColor: palette.primary }]}> 
+          <Text style={styles.saveText}>{tx.save}</Text>
         </Pressable>
       </ScrollView>
     </SafeAreaView>

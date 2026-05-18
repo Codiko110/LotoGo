@@ -1,15 +1,19 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
 
+import { AppLanguage, t } from '@/utils/i18n';
 import { AppPalette } from '@/utils/theme';
 
 type Props = {
   currentNumber: number | null;
   isFinished: boolean;
   palette: AppPalette;
+  language: AppLanguage;
 };
 
-export function NumberBall({ currentNumber, isFinished, palette }: Props) {
+export function NumberBall({ currentNumber, isFinished, palette, language }: Props) {
+  const tx = t(language);
+
   return (
     <View style={styles.wrapper}>
       <Animated.View
@@ -22,13 +26,13 @@ export function NumberBall({ currentNumber, isFinished, palette }: Props) {
 
       {isFinished && (
         <Animated.Text entering={FadeInDown.duration(300)} style={[styles.finishedText, { color: palette.success }]}> 
-          Partie terminee
+          {tx.finished}
         </Animated.Text>
       )}
 
       {!currentNumber && !isFinished && (
         <Animated.Text entering={FadeIn.duration(300)} style={[styles.hintText, { color: palette.mutedText }]}>
-          Appuyez sur NEXT pour commencer
+          {tx.nextHint}
         </Animated.Text>
       )}
     </View>

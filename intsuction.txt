@@ -1,3 +1,8 @@
-amelioration
-- fait en sorte que que le bouton nouvelle partie soit allignier avec le bouton next si manuelle et si auto allignier avec start et pause : change le botton par recommencer
-- 
+amelioration:
+- l'icon new game avec son label est un blanc en dark mode donc elle ne se voit pause
+- le label des pour start ,pause et new game doit etre en francais si fr et en anglais si Eng
+- enlever le texte press next to start
+- enlever le texte Draws et le 0/90 avec les bouton et ajoute un petit cercle a droit en bas qui afficher le 0/90
+- refait le design du paramettre pour qu'il soit bien designer comment des sections chacun
+- ajouter aussi dans setting un A props : comment dans le screenshot developper par : RAZANADRAKOTO Vatosoa Sedera
+lien porfolio : https://vatosoa7028.vercel.app/
