@@ -36,7 +36,7 @@
         "expo-splash-screen",
         {
           "image": "./assets/images/loto_logo.png",
-          "imageWidth": 200,
+          "imageWidth": 300,
           "resizeMode": "contain",
           "backgroundColor": "#000000",
           "dark": {
@@ -48,6 +48,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "6a131043-6472-4347-9875-1e1dd8833b9c"
+      }
     }
   }
 }

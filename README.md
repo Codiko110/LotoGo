@@ -1,50 +1,85 @@
-# Welcome to your Expo app 👋
+# Loto Voice
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Loto Voice is a professional React Native + Expo mobile app for lotto/bingo draws.
+It randomly draws numbers from **1 to 90**, announces each number with voice, and provides manual or automatic game modes.
 
-## Get started
+## How The App Works
 
-1. Install dependencies
+1. A game starts with an empty draw history.
+2. Each draw picks one random number from the remaining pool (no duplicates).
+3. The drawn number is shown in a central animated ball.
+4. The app can speak the number aloud (Text-to-Speech).
+5. The 1-90 grid updates in real time:
+   - not drawn numbers: idle color
+   - drawn numbers: highlighted
+   - latest drawn number: special highlight
+6. When all 90 numbers are drawn, the game is finished.
 
-   ```bash
-   npm install
-   ```
+## Main Features
 
-2. Start the app
+- Random draw from 1 to 90 with no duplicates
+- Manual mode (`Next`)
+- Auto mode (`Start` / `Pause`) with configurable interval (3s, 5s, 10s)
+- Reset game (`New Game`)
+- Draw progress badge (`x/90`)
+- Voice announcement with `expo-speech`
+- Vibration feedback with `expo-haptics`
+- Responsive number grid
+- Share button for app distribution link
+- Modern UI with animations and dark mode support
 
-   ```bash
-   npx expo start
-   ```
+## Settings
 
-In the output, you'll find options to open the app in a
+The Settings screen includes:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Language: French (`Fr`) or English (`Eng`)
+- Default mode: Manual or Auto
+- Auto interval: 3s / 5s / 10s
+- Voice on/off
+- Vibration on/off
+- Sound effect toggle
+- Dark mode on/off
+- Theme selection
+- About section:
+  - Developer profile
+  - Portfolio link
+  - Email card
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Settings are persisted locally using AsyncStorage.
 
-## Get a fresh project
+## Project Structure
 
-When you're ready, run:
+- `app/` navigation entry files
+- `screens/` full screens (Home, Settings)
+- `components/` reusable UI components
+- `hooks/` business logic hooks (game + settings)
+- `storage/` local persistence helpers
+- `types/` app type definitions
+- `utils/` theme and i18n utilities
+
+## Tech Stack
+
+- React Native
+- Expo
+- Expo Router
+- `expo-speech`
+- `expo-haptics`
+- `@react-native-async-storage/async-storage`
+- `react-native-reanimated`
+
+## Run Locally
 
 ```bash
-npm run reset-project
+npm install
+npm start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Android APK Build (EAS)
 
-## Learn more
+```bash
+npx eas-cli@latest login
+npx eas-cli@latest build:configure
+npx eas-cli@latest build -p android --profile preview
+```
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+The `preview` profile is configured to generate an APK.

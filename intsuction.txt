@@ -1,5 +1,0 @@
-amelioration :
-- pour l'email : cree un section comme developpeur et porfolio mais ne le fait pas dans developpeur
-- pour le fond de demarage des l'application enlever le nom de l'application et mes le fond en noire avec le logo
-
-pour etre prets a un build supprimer tous ce qui pourrait rendre mon application lourd taille (MB) sans toucher a notre application qui marche bien en ce moment
