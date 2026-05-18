@@ -35,7 +35,7 @@ export default function HomeScreen() {
     <SafeAreaView style={[styles.safe, { backgroundColor: palette.background }]}>
       <ScrollView contentContainerStyle={styles.container}>
         <View style={styles.header}>
-          <Text style={[styles.title, { color: palette.text }]}>LotoGo</Text>
+          <Text style={[styles.title, { color: palette.text }]}>Loto Voice</Text>
 
           <View style={styles.headerRight}>
             <Pressable

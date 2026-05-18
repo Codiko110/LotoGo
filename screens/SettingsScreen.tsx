@@ -160,6 +160,16 @@ export default function SettingsScreen() {
             </View>
             <Ionicons name="open-outline" size={16} color="#E5E7EB" />
           </Pressable>
+
+          <View style={[styles.aboutCard, { backgroundColor: '#1D1212' }]}>
+            <View style={styles.aboutIconBox}>
+              <Ionicons name="mail-outline" size={20} color="#FDE68A" />
+            </View>
+            <View style={styles.aboutTextWrap}>
+              <Text style={styles.aboutSmall}>Email</Text>
+              <Text style={styles.aboutLink}>vatosoa7028@gmail.com</Text>
+            </View>
+          </View>
         </Section>
       </ScrollView>
 
