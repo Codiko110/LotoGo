@@ -14,8 +14,13 @@
     "android": {
       "package": "com.vatosoa.lotovoice",
       "versionCode": 1,
+      "splash": {
+        "image": "./assets/images/loto_logo.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#000000"
+      },
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#000000",
         "foregroundImage": "./assets/images/loto_logo.png"
       },
       "edgeToEdgeEnabled": true,
